@@ -1,1 +1,1 @@
-import Gdax.Chapter5.Exponents
+import Gdax.Chapter5.Embedding

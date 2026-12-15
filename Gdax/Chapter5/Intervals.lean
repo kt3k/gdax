@@ -65,25 +65,28 @@ theorem theorem_284 [Std.Associative op] [Std.Commutative op] (a n m : N) :
   rw [theorem_281, index_spec]
   simp only [index_shift]
 
+private theorem inside (a : N) (i : N) (l : i ≤ n) :
+    a ≤ index a i ∧ index a i ≤ index a n := by
+  have k := (index_le a).mpr (theorem_24 i)
+  rw [index_one] at k
+  exact ⟨k, (index_le a).mpr l⟩
+
 /-- g is f shifted by v, that is, g(i+v) = f(i). -/
-theorem theorem_285 (a n v : N) (g : N → Complex N) (h : ∀ i, g (i + v) = f i) :
+theorem theorem_285 (a n v : N) (g : N → Complex N)
+    (h : ∀ i, a ≤ i ∧ i ≤ index a n → g (i + v) = f i) :
     interval op f a n = interval op g (a + v) n := by
   apply fold_congr
-  intro i _
-  rw [index_shift, theorem_6 v i, index_add, h]
+  intro i hi
+  rw [index_shift, theorem_6 v i, index_add, h _ (inside a i hi)]
 
 theorem theorem_286 [Std.Associative op] [Std.Commutative op]
     (e : Complex N) (unit : ∀ x, op x e = x) (a n : N) (s : N → N)
     (h : Corresponds (fun x => a ≤ x ∧ x ≤ index a n) (fun x => a ≤ x ∧ x ≤ index a n) s) :
     interval op (fun x => f (s x)) a n = interval op f a n := by
   classical
-  have inside (i) (l : i ≤ n) : a ≤ index a i ∧ index a i ≤ index a n := by
-    have k := (index_le a).mpr (theorem_24 i)
-    rw [index_one] at k
-    exact ⟨k, (index_le a).mpr l⟩
   have exists_t (i : N) : ∃ j, i ≤ n → index a j = s (index a i) := by
     by_cases p : i ≤ n
-    · obtain ⟨j, hj⟩ := length_exists (h.maps _ (inside i p)).1
+    · obtain ⟨j, hj⟩ := length_exists (h.maps _ (inside a i p)).1
       exact ⟨j, fun _ => hj⟩
     · exact ⟨1, fun l => False.elim (p l)⟩
   let t := fun i => Classical.choose (exists_t i)
@@ -94,13 +97,13 @@ theorem theorem_286 [Std.Associative op] [Std.Commutative op]
     · intro i l
       apply (index_le a).mp
       rw [ht i l]
-      exact (h.maps _ (inside i l)).2
+      exact (h.maps _ (inside a i l)).2
     · intro i j l r k
       apply index_inj a
-      apply h.inj _ _ (inside i l) (inside j r)
+      apply h.inj _ _ (inside a i l) (inside a j r)
       rw [← ht i l, ← ht j r, k]
     · intro j hj
-      obtain ⟨x, hx, k⟩ := h.onto _ (inside j hj)
+      obtain ⟨x, hx, k⟩ := h.onto _ (inside a j hj)
       obtain ⟨i, rfl⟩ := length_exists hx.1
       have l := (index_le a).mp hx.2
       exact ⟨i, l, index_inj a ((ht i l).trans k)⟩

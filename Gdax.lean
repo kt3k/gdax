@@ -1,1 +1,1 @@
-import Gdax.Chapter2.Integers
+import Gdax.Chapter3.SquareRoots

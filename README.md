@@ -1,4 +1,28 @@
-# Key Definitions and Theorems from *Foundations of Analysis*
+# Gdax
+
+[![Lean](https://github.com/kt3k/gdax/actions/workflows/lean.yml/badge.svg)](https://github.com/kt3k/gdax/actions/workflows/lean.yml)
+
+A Lean 4 formalization of Edmund Landau’s *Foundations of Analysis*, following the [English text](https://github.com/kt3k/gda/tree/main/site/src/pages/en). The numbers below match the book.
+
+## Proof status
+
+- [Chapter 1](Gdax/Chapter1) · Definitions 1–6 and Theorems 1–36. [Axioms](Gdax/Chapter1/Axioms.lean), [addition](Gdax/Chapter1/Addition.lean), [order](Gdax/Chapter1/Order.lean), and [multiplication](Gdax/Chapter1/Multiplication.lean).
+- Chapters 2–5 remain to be formalized. The outline below covers all five chapters.
+
+The starting point is an arbitrary type `N` with a `Gdax.Peano N` instance. The first number is one. Theorems 4 and 28 construct addition and multiplication row by row and prove uniqueness. Classical choice selects the operations from these proofs. The library uses Lean core, with no Mathlib dependency.
+
+## Verification
+
+With [Elan](https://github.com/leanprover/elan) installed, run these commands from the repository root. Elan selects the version in `lean-toolchain`.
+
+```sh
+lake build
+lake env lean scripts/Check.lean
+```
+
+CI runs both commands on pushes and pull requests. The build treats warnings, including unfinished proofs, as errors. The audit checks that each listed theorem is present and depends only on Lean’s standard axioms (`propext`, `Classical.choice`, and `Quot.sound`). For example, use `#print axioms Gdax.Peano.theorem_27` after `import Gdax` to inspect the well-ordering proof.
+
+## Key Definitions and Theorems from *Foundations of Analysis*
 
 Edmund Landau’s [*Foundations of Analysis*](https://github.com/kt3k/gda/tree/main/site/src/pages/en) contains 5 axioms, 73 definitions, and 301 theorems across five chapters. This outline keeps the original numbering, uses modern notation, and groups related results.
 

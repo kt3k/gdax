@@ -1,1 +1,1 @@
-import Gdax.Chapter1.Axioms
+import Gdax.Chapter1.Multiplication

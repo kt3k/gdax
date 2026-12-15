@@ -21,3 +21,5 @@ jobs:
           sudo apt-get install -y elan
       - name: Check all proofs
         run: lake build
+      - name: Audit theorem numbers and axiom dependencies
+        run: lake env lean scripts/Check.lean

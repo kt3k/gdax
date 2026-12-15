@@ -20,6 +20,9 @@ variable {N : Type} [Peano N]
 
 scoped instance : OfNat N 1 := ⟨one⟩
 
+theorem induct (P : N → Prop) (base : P 1) (step : ∀ x, P x → P (succ x)) :
+    ∀ x, P x := induction P base step
+
 theorem theorem_1 {x y : N} (h : x ≠ y) : succ x ≠ succ y :=
   fun e => h (succ_injective e)
 

@@ -1,131 +1,131 @@
-# 『解析学の基礎』の主な定義と定理
+# Key Definitions and Theorems from *Foundations of Analysis*
 
-エトムント・ランダウ『Grundlagen der Analysis』の[日本語版（kt3k/gda）](https://github.com/kt3k/gda/tree/main/site/src/pages/ja) 全5章（公理5個・定義73個・定理301個）から、主要なものを抜粋した。番号は原著に従い、記号は現代風に簡略化し、重複する定理はまとめた。
+Edmund Landau’s [*Foundations of Analysis*](https://github.com/kt3k/gda/tree/main/site/src/pages/en) contains 5 axioms, 73 definitions, and 301 theorems across five chapters. This outline keeps the original numbering, uses modern notation, and groups related results.
 
-## [第1章 自然数](https://github.com/kt3k/gda/blob/main/site/src/pages/ja/chapter-1.md)
+## [Chapter 1. Natural Numbers](https://github.com/kt3k/gda/blob/main/site/src/pages/en/chapter-1.md)
 
-- **公理1–5（ペアノの公理）**
+- **Axioms 1–5 (Peano axioms)**
   1. $1\in\mathbb N$
-  2. 各自然数 $x$ に後続者 $x'$ が一意に存在する。
+  2. Every natural number $x$ has a unique successor $x'$.
   3. $x'\ne 1$
   4. $x'=y'\Rightarrow x=y$
-  5. $1$ を含み、後続者を取る操作で閉じている自然数の部分集合は $\mathbb N$ に等しい（数学的帰納法）。
-- **定義1（加法）** $x+1=x',\quad x+y'=(x+y)'$
-- **定義2–3（順序）** $x<y\iff\exists z\in\mathbb N,\ x+z=y$
-- **定義6（乗法）** $x\cdot 1=x,\quad xy'=xy+x$
+  5. Every subset of $\mathbb N$ that contains $1$ and is closed under the successor operation equals $\mathbb N$ (mathematical induction).
+- **Definition 1 (Addition)** $x+1=x',\quad x+y'=(x+y)'$
+- **Definitions 2–3 (Order)** $x<y\iff\exists z\in\mathbb N,\ x+z=y$
+- **Definition 6 (Multiplication)** $x\cdot 1=x,\quad xy'=xy+x$
 
-### 主な定理
+### Key theorems
 
-- **4, 28**　加法・乗法の存在と一意性
-- **5–6, 29–31**　交換法則・結合法則・分配法則
-- **10, 15**　順序の三分律・推移律
-- **19–20, 32–33**　加法・乗法による順序の保存と消去
-- **25–26**　自然数の離散性
-- **27**　整列原理（空でない自然数の部分集合には最小元が存在する）
+- **4, 28** The recursive rules uniquely determine addition and multiplication.
+- **5–6, 29–31** Commutative, associative, and distributive laws
+- **10, 15** Trichotomy and transitivity of order
+- **19–20, 32–33** Adding or multiplying both sides by the same natural number preserves and reflects order.
+- **25–26** No natural number lies strictly between a number and its successor.
+- **27** Well-ordering principle. Every nonempty subset of the natural numbers has a least element.
 
-## [第2章 分数](https://github.com/kt3k/gda/blob/main/site/src/pages/ja/chapter-2.md)
+## [Chapter 2. Fractions](https://github.com/kt3k/gda/blob/main/site/src/pages/en/chapter-2.md)
 
-- **定義7（分数）** 自然数の順序対 $(a,b)$ を $\frac ab$ と書く。
-- **定義8（同値）** $\frac ab\sim\frac cd\iff ad=bc$
-- **定義9–10（順序）** $\frac ab<\frac cd\iff ad<bc$
-- **定義13（加法）** $\frac ab+\frac cd=\frac{ad+bc}{bd}$
-- **定義15（乗法）** $\frac ab\cdot\frac cd=\frac{ac}{bd}$
-- **定義16（正の有理数）** 分数の同値類
-- **定義25（正の整数）** $\frac n1$ を含む同値類
+- **Definition 7 (Fraction)** Write an ordered pair $(a,b)$ of natural numbers as $\frac ab$.
+- **Definition 8 (Equivalence)** $\frac ab\sim\frac cd\iff ad=bc$
+- **Definitions 9–10 (Order)** $\frac ab<\frac cd\iff ad<bc$
+- **Definition 13 (Addition)** $\frac ab+\frac cd=\frac{ad+bc}{bd}$
+- **Definition 15 (Multiplication)** $\frac ab\cdot\frac cd=\frac{ac}{bd}$
+- **Definition 16 (Positive rational number)** An equivalence class of fractions
+- **Definition 25 (Positive integer)** An equivalence class containing a fraction of the form $\frac n1$
 
-### 主な定理
+### Key theorems
 
-- **37–39**　分数の同値は同値関係
-- **44–47, 56, 68**　順序・加法・乗法は代表元によらない。
-- **91**　有理数の稠密性
-- **101**　正の差の存在と一意性
-- **110**　商の存在と一意性
-- **111–114**　自然数の有理数への埋め込み
-- **115**　アルキメデス性（$x,y>0\Rightarrow\exists n\in\mathbb N,\ nx>y$）
+- **37–39** The relation on fractions is reflexive, symmetric, and transitive.
+- **44–47, 56, 68** Order, addition, and multiplication are independent of the choice of representatives.
+- **91** Between any two distinct positive rational numbers lies another positive rational number.
+- **101** Positive differences exist and are unique.
+- **110** Quotients exist and are unique.
+- **111–114** The natural numbers embed into the positive rationals.
+- **115** Archimedean property ($x,y>0\Rightarrow\exists n\in\mathbb N,\ nx>y$)
 
-## [第3章 切断](https://github.com/kt3k/gda/blob/main/site/src/pages/ja/chapter-3.md)
+## [Chapter 3. Cuts](https://github.com/kt3k/gda/blob/main/site/src/pages/en/chapter-3.md)
 
-- **定義28（デデキント切断）** 次を満たす $A\subseteq\mathbb Q_{>0}$
-  - 空でも全体でもない。
-  - 下に閉じている。
-  - 最大元を持たない。
-- **定義30–31（順序）** $A<B\iff A\subsetneq B$
-- **定義34（加法）** $A+B=\lbrace a+b\mid a\in A,b\in B\rbrace$
-- **定義36（乗法）** $AB=\lbrace ab\mid a\in A,b\in B\rbrace$
-- **定義37, 39（有理切断）** 正の有理数 $r$ に対して $r^*=\lbrace q\in\mathbb Q_{>0}\mid q<r\rbrace$
-- **定義42（無理数）** 有理切断でない切断
+- **Definition 28 (Dedekind cut)** A set $A\subseteq\mathbb Q_{>0}$ with three properties
+  - It is nonempty and does not contain every positive rational.
+  - It is downward closed.
+  - It has no greatest element.
+- **Definitions 30–31 (Order)** $A<B\iff A\subsetneq B$
+- **Definition 34 (Addition)** $A+B=\lbrace a+b\mid a\in A,b\in B\rbrace$
+- **Definition 36 (Multiplication)** $AB=\lbrace ab\mid a\in A,b\in B\rbrace$
+- **Definitions 37, 39 (Rational cut)** For a positive rational $r$, let $r^*=\lbrace q\in\mathbb Q_{>0}\mid q<r\rbrace$.
+- **Definition 42 (Irrational number)** A cut that is not rational
 
-### 主な定理
+### Key theorems
 
-- **123, 126**　切断の順序は全順序
-- **129, 141**　切断の和・積も切断
-- **132**　切断の上下から任意の精度で有理近似できる。
-- **140, 153**　正の差・商の存在と一意性
-- **154–156**　有理数の埋め込みは順序・四則演算を保存する。
-- **157**　有理切断であることと上組に最小元があることは同値
-- **159**　正の実数における有理数の稠密性
-- **161**　正の平方根の存在と一意性
-- **162**　無理数の存在（$\sqrt 2\notin\mathbb Q$）
+- **123, 126** Inclusion totally orders the cuts.
+- **129, 141** The sum and product of two cuts are themselves cuts.
+- **132** Rational numbers approximate any cut from above and below to arbitrary precision.
+- **140, 153** Positive differences and quotients exist and are unique.
+- **154–156** The embedding of positive rationals into cuts preserves order and all four arithmetic operations wherever defined.
+- **157** A cut is rational if and only if its upper class has a least element.
+- **159** The positive rationals are dense in the positive reals.
+- **161** Every positive real number has a unique positive square root.
+- **162** Irrational numbers exist ($\sqrt 2\notin\mathbb Q$).
 
-## [第4章 実数](https://github.com/kt3k/gda/blob/main/site/src/pages/ja/chapter-4.md)
+## [Chapter 4. Real Numbers](https://github.com/kt3k/gda/blob/main/site/src/pages/en/chapter-4.md)
 
-- **定義43（実数）** 正の数（切断）・零・負の数の全体
-- **定義44（絶対値）** $|x|=\max(x,-x)$
-- **定義45–48（順序）** 負の数 $<0<$ 正の数。負数同士では絶対値の順序を反転。
-- **定義49–51** 有理数・無理数・整数を実数全体に拡張
-- **定義52–56** 符号を考慮して四則演算を拡張
+- **Definition 43 (Real numbers)** The positive numbers (cuts), zero, and the negative numbers
+- **Definition 44 (Absolute value)** $|x|=\max(x,-x)$
+- **Definitions 45–48 (Order)** Negative numbers lie below zero and positive numbers above it. Of two negative numbers, the one with the greater absolute value is smaller.
+- **Definitions 49–51** Extend the definitions of rational numbers, irrational numbers, and integers to include nonpositive cases.
+- **Definitions 52–56** Extend the four arithmetic operations to real numbers using the rules of signs.
 
-### 主な定理
+### Key theorems
 
-- **167, 171**　実数の順序は全順序
-- **179**　$x+(-x)=0$
-- **184**　任意の実数は二つの正の数の差
-- **187**　減法の存在と一意性
-- **192**　$xy=0\iff x=0\lor y=0$
-- **193**　$|xy|=|x||y|$
-- **204**　零でない数による除法の存在と一意性
-- **205（デデキントの主定理）** 実数を大小に従って空でない二組に分けると、境界となる実数が一意に存在する（実数の完備性）。
+- **167, 171** The real numbers are totally ordered.
+- **179** $x+(-x)=0$
+- **184** Every real number is the difference of two positive numbers.
+- **187** Differences exist and are unique.
+- **192** $xy=0\iff x=0\lor y=0$
+- **193** $|xy|=|x||y|$
+- **204** Division by a nonzero number yields a unique quotient.
+- **205 (Dedekind’s fundamental theorem)** If two nonempty classes partition the real numbers and every member of the first is less than every member of the second, a unique real number separates the two classes (completeness of the real numbers).
 
-## [第5章 複素数](https://github.com/kt3k/gda/blob/main/site/src/pages/ja/chapter-5.md)
+## [Chapter 5. Complex Numbers](https://github.com/kt3k/gda/blob/main/site/src/pages/en/chapter-5.md)
 
-- **定義57（複素数）** 実数の順序対 $(a,b)$
-- **定義58–59** $0=(0,0),\quad 1=(1,0)$
-- **定義60（加法）** $(a,b)+(c,d)=(a+c,b+d)$
-- **定義63（乗法）** $(a,b)(c,d)=(ac-bd,ad+bc)$
-- **定義65（共役）** $\overline{(a,b)}=(a,-b)$
-- **定義68（絶対値）** $|(a,b)|=\sqrt{a^2+b^2}$
-- **定義69–70** 有限和・有限積
-- **定義71** 整数冪
-- **定義72** 実数 $a$ を $(a,0)$ と同一視
-- **定義73（虚数単位）** $i=(0,1)$
+- **Definition 57 (Complex number)** An ordered pair $(a,b)$ of real numbers
+- **Definitions 58–59** $0=(0,0),\quad 1=(1,0)$
+- **Definition 60 (Addition)** $(a,b)+(c,d)=(a+c,b+d)$
+- **Definition 63 (Multiplication)** $(a,b)(c,d)=(ac-bd,ad+bc)$
+- **Definition 65 (Complex conjugate)** $\overline{(a,b)}=(a,-b)$
+- **Definition 68 (Absolute value)** $|(a,b)|=\sqrt{a^2+b^2}$
+- **Definitions 69–70** Finite sums and products
+- **Definition 71** Integer powers
+- **Definition 72** Identify each real number $a$ with $(a,0)$.
+- **Definition 73 (Imaginary unit)** $i=(0,1)$
 
-### 主な定理
+### Key theorems
 
-- **209–229**　複素数の体としての基本法則
-- **257–263**　共役は四則演算を保存する。
-- **267**　$z\bar z=|z|^2$
-- **268–269**　$|zw|=|z||w|,\quad |z/w|=|z|/|w|$（商は $w\ne 0$ のとき）
-- **271**　三角不等式 $|z+w|\leq|z|+|w|$
-- **273**　逆三角不等式 $\big||z|-|w|\big|\leq|z-w|$
-- **283, 286**　有限和・有限積の順序不変性
-- **287**　$\left|\sum z_k\right|\leq\sum|z_k|$
-- **290–297**　指数法則
-- **298**　実数の複素数への埋め込みは四則演算を保存する。
-- **300**　$i^2=-1$
-- **301**　任意の複素数は実数 $a,b$ を用いて $a+bi$ と一意に表せる。
+- **209–229** The complex numbers form a field.
+- **257–263** Complex conjugation preserves all four arithmetic operations.
+- **267** $z\bar z=|z|^2$
+- **268–269** $|zw|=|z||w|,\quad |z/w|=|z|/|w|$ (for the quotient, $w\ne 0$)
+- **271** Triangle inequality $|z+w|\leq|z|+|w|$
+- **273** Reverse triangle inequality $\big||z|-|w|\big|\leq|z-w|$
+- **283, 286** Reordering the terms of a finite sum or the factors of a finite product preserves its value.
+- **287** $\left|\sum z_k\right|\leq\sum|z_k|$
+- **290–297** Laws of exponents
+- **298** The embedding of the real numbers into the complex numbers preserves all four arithmetic operations.
+- **300** $i^2=-1$
+- **301** Every complex number has a unique representation $a+bi$ with real coefficients $a,b$.
 
-## 全体の構成
+## How the number systems fit together
 
 $$
 \mathbb N
-\xrightarrow{\text{分数の同値類}}
+\xrightarrow{\text{equivalence classes of fractions}}
 \mathbb Q_{>0}
-\xrightarrow{\text{切断}}
+\xrightarrow{\text{cuts}}
 \mathbb R_{>0}
-\xrightarrow{\text{零・負数の添加}}
+\xrightarrow{\text{add zero and negatives}}
 \mathbb R
-\xrightarrow{\text{順序対}}
+\xrightarrow{\text{ordered pairs}}
 \mathbb C
 $$
 
-5つの公理から出発し、数体系を段階的に構成して、複素数の四則演算と基本法則に到達する。
+Starting from five axioms, Landau constructs each number system in turn and derives the basic laws of complex arithmetic.

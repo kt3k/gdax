@@ -1,0 +1,7 @@
+name = "gdax"
+version = "0.1.0"
+defaultTargets = ["Gdax"]
+
+[[lean_lib]]
+name = "Gdax"
+moreLeanArgs = ["-DwarningAsError=true"]

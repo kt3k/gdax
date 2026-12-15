@@ -1,1 +1,1 @@
-import Gdax.Chapter5.Reindex
+import Gdax.Chapter5.Intervals

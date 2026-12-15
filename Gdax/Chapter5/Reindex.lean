@@ -34,7 +34,7 @@ theorem fold_single [Std.Commutative op] (f : N → Complex N) {i : N}
           k _ (le_refl _) (Ne.symm (not_last l)), unit]
     · have a : fold op f t = fold op (fun _ => e) t :=
         fold_congr op (fun j p => k j (Or.inl (before p)) (not_last p))
-      have swap (x y : Complex N) : op x y = op y x := by ac_rfl
+      have swap (x y : Complex N) : op x y = op y x := (inferInstance : Std.Commutative op).comm x y
       rw [a, fold_unit op e unit, swap, unit]
 
 theorem exchange [Std.Associative op] [Std.Commutative op] (g : N → N → Complex N)

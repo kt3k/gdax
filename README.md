@@ -7,7 +7,8 @@ A Lean 4 formalization of Edmund Landau’s *Foundations of Analysis*, following
 ## Proof status
 
 - [Chapter 1](Gdax/Chapter1) · Definitions 1–6 and Theorems 1–36. [Axioms](Gdax/Chapter1/Axioms.lean), [addition](Gdax/Chapter1/Addition.lean), [order](Gdax/Chapter1/Order.lean), and [multiplication](Gdax/Chapter1/Multiplication.lean).
-- Chapters 2–5 remain to be formalized. The outline below covers all five chapters.
+- [Chapter 2](Gdax/Chapter2) · Definitions 7–27 and Theorems 37–115. [Fractions](Gdax/Chapter2/Equivalence.lean), [order](Gdax/Chapter2/Order.lean), [addition](Gdax/Chapter2/Addition.lean), [multiplication](Gdax/Chapter2/Multiplication.lean), [positive rationals](Gdax/Chapter2/Rationals.lean), and [the natural number embedding](Gdax/Chapter2/Integers.lean).
+- Chapters 3–5 remain to be formalized. The outline below covers all five chapters.
 
 The starting point is an arbitrary type `N` with a `Gdax.Peano N` instance. The first number is one. Theorems 4 and 28 construct addition and multiplication row by row and prove uniqueness. Classical choice selects the operations from these proofs. The library uses Lean core, with no Mathlib dependency.
 

@@ -7,7 +7,7 @@ axioms. The Peano data are parameters, so they add no global axioms. -/
 open Lean
 
 private def chapters : List (Name × Nat × Nat) :=
-  [(`Gdax.Peano, 1, 36)]
+  [(`Gdax.Peano, 1, 36), (`Gdax.Fraction, 37, 77), (`Gdax.QPos, 78, 115)]
 
 run_cmd do
   let env ← getEnv

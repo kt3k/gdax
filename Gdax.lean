@@ -1,1 +1,1 @@
-import Gdax.Chapter5.Intervals
+import Gdax.Chapter5.Exponents

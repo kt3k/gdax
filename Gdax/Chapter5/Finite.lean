@@ -105,7 +105,7 @@ theorem ofReal_add (a b : Real N) : ofReal (a + b) = ofReal a + ofReal b := by
 theorem nat_add (a b : N) : natComplex (a + b) = natComplex a + natComplex b := by
   unfold natComplex natReal Cut.natural
   rw [← (QPos.theorem_112 a b).1, Cut.principal_add]
-  exact ofReal_add _ _
+  exact ofReal_add (natReal a) (natReal b)
 
 theorem nat_one : natComplex (1 : N) = 1 := rfl
 

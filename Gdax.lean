@@ -1,1 +1,1 @@
-import Gdax.Chapter5.Finite
+import Gdax.Chapter5.Reindex

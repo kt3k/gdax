@@ -8,7 +8,7 @@ open Lean
 
 private def chapters : List (Name × Nat × Nat) :=
   [(`Gdax.Peano, 1, 36), (`Gdax.Fraction, 37, 77), (`Gdax.QPos, 78, 115),
-   (`Gdax.Cut, 116, 162), (`Gdax.Real, 163, 205)]
+   (`Gdax.Cut, 116, 162), (`Gdax.Real, 163, 205), (`Gdax.Complex, 206, 273)]
 
 run_cmd do
   let env ← getEnv

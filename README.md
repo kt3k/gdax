@@ -10,7 +10,8 @@ A Lean 4 formalization of Edmund Landau’s *Foundations of Analysis*, following
 - [Chapter 2](Gdax/Chapter2) · Definitions 7–27 and Theorems 37–115. [Fractions](Gdax/Chapter2/Equivalence.lean), [order](Gdax/Chapter2/Order.lean), [addition](Gdax/Chapter2/Addition.lean), [multiplication](Gdax/Chapter2/Multiplication.lean), [positive rationals](Gdax/Chapter2/Rationals.lean), and [the natural number embedding](Gdax/Chapter2/Integers.lean).
 - [Chapter 3](Gdax/Chapter3) · Definitions 28–42 and Theorems 116–162. [Cuts and order](Gdax/Chapter3/Order.lean), [common construction](Gdax/Chapter3/Operations.lean), [addition](Gdax/Chapter3/Addition.lean), [multiplication](Gdax/Chapter3/Multiplication.lean), [rational cuts](Gdax/Chapter3/RationalCuts.lean), and [square roots and irrationality](Gdax/Chapter3/SquareRoots.lean).
 - [Chapter 4](Gdax/Chapter4) · Definitions 43–56 and Theorems 163–205. [Signed reals and order](Gdax/Chapter4/Order.lean), [addition](Gdax/Chapter4/Addition.lean), [multiplication](Gdax/Chapter4/Multiplication.lean), and [Dedekind completeness](Gdax/Chapter4/Completeness.lean).
-- Chapter 5 remains to be formalized. The outline below covers all five chapters.
+- [Chapter 5](Gdax/Chapter5) · Definitions 57–68 and Theorems 206–273. [Complex arithmetic](Gdax/Chapter5/Arithmetic.lean), [division and conjugation](Gdax/Chapter5/Division.lean), and [absolute values](Gdax/Chapter5/AbsoluteValue.lean).
+- Sections 8–10 of Chapter 5 remain to be formalized.
 
 The starting point is an arbitrary type `N` with a `Gdax.Peano N` instance. The first number is one. Theorems 4 and 28 construct addition and multiplication row by row and prove uniqueness. Classical choice selects the operations from these proofs. The library uses Lean core, with no Mathlib dependency.
 
